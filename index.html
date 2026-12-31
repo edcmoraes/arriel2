@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizador 3D – Motor Arriel 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23f2a900%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #1b1f24; --panel: #232931; --panel2: #2c333d; --line: #3a434f;
+    --text: #e8ecf1; --muted: #9aa5b1; --accent: #f2a900; --accent-d: #c98c00;
+    --ok: #3fb950;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 15px; overflow: hidden; }
+  #app { display: flex; height: 100%; }
+  #side { width: 340px; min-width: 340px; background: var(--panel); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; height: 100%; }
+  #side header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  #side header h1 { font-size: 18px; margin: 0; }
+  #side header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  #sideScroll { overflow-y: auto; flex: 1; padding: 6px 0 20px; }
+  section { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    margin: 0 0 10px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .slider { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+  .val { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 12px; cursor: pointer; transition: background .15s; }
+  button:hover { background: #36404c; }
+  button.primary { background: var(--accent); color: #1b1f24; border-color: var(--accent-d); font-weight: 600; }
+  button.primary:hover { background: #ffbb1f; }
+  button.on { background: #3b4a5c; border-color: var(--accent); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btns.three { grid-template-columns: 1fr 1fr 1fr; }
+  #selNone { color: var(--muted); font-size: 14px; line-height: 1.4; }
+  #selBox { display: none; }
+  #selName { font-size: 17px; font-weight: 600; word-break: break-word; }
+  #selOrig { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .swatch { width: 16px; height: 16px; border-radius: 4px; flex: none; border: 1px solid rgba(255,255,255,.25); }
+  input[type=search], input[type=text] { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; }
+  .group { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: var(--panel2); }
+  .gHead { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; user-select: none; }
+  .gHead .gName { flex: 1; }
+  .gHead .gCount { color: var(--muted); font-size: 12px; }
+  .eye { background: none; border: none; padding: 4px 6px; font-size: 18px; line-height: 1; }
+  .eye.off { opacity: .35; }
+  .gBody { display: none; padding: 0 10px 8px; }
+  .group.open .gBody { display: block; }
+  .group .arrow { transition: transform .15s; color: var(--muted); }
+  .group.open .arrow { transform: rotate(90deg); }
+  .parts { max-height: 260px; overflow-y: auto; margin-top: 6px; border-top: 1px solid var(--line); }
+  .part { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .part:hover { background: #36404c; }
+  .part.sel { background: #4a3d12; outline: 1px solid var(--accent); }
+  .part .pName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .part.hidden .pName { color: var(--muted); text-decoration: line-through; }
+  #searchResults .part { background: var(--panel2); margin-bottom: 4px; }
+  #main { flex: 1; position: relative; }
+  #view { width: 100%; height: 100%; display: block; touch-action: none; }
+  #toolbar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px;
+    background: rgba(35,41,49,.92); padding: 6px; border-radius: 12px; border: 1px solid var(--line);
+    flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 24px); }
+  #toolbar button { padding: 8px 12px; }
+  #hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(35,41,49,.92); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px;
+    color: var(--muted); font-size: 13px; text-align: center; pointer-events: none; }
+  #hint b { color: var(--text); }
+  #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; background: var(--bg); gap: 14px; z-index: 5; }
+  #bar { width: 280px; height: 10px; background: var(--panel2); border-radius: 5px; overflow: hidden; }
+  #barFill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #help { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center;
+    justify-content: center; z-index: 10; }
+  #help.show { display: flex; }
+  #help .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px;
+    max-width: 520px; line-height: 1.55; }
+  #help h3 { margin: 0 0 10px; }
+  #help table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; }
+  #help td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  #help td:first-child { color: var(--accent); white-space: nowrap; font-weight: 600; }
+  #toast { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); background: var(--ok);
+    color: #0b1a0e; padding: 8px 16px; border-radius: 8px; font-weight: 600; display: none; z-index: 8; }
+  @media (max-width: 800px) {
+    #app { flex-direction: column-reverse; }
+    #side { width: 100%; min-width: 0; height: 45%; border-right: none; border-top: 1px solid var(--line); }
+    #main { height: 55%; flex: none; }
+    #hint { display: none; }
+  }
+
+  /* ---------- Modo avaliação / instrutor ---------- */
+  #evalPanel { position: absolute; top: 64px; right: 12px; bottom: 12px; width: 400px; max-width: calc(100% - 24px);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; display: none; flex-direction: column;
+    z-index: 6; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  #evalPanel .eHead { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  #evalPanel .eHead span:first-child { flex: 1; }
+  #evalPanel .eBody { flex: 1; overflow-y: auto; padding: 12px 16px; line-height: 1.45; }
+  #evalPanel .eBody h3 { margin: 4px 0 8px; }
+  #evalPanel .eFoot { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: center;
+    justify-content: flex-end; flex-wrap: wrap; }
+  #evalPanel textarea, #evalModal textarea, #evalPanel select, #evalModal select { width: 100%; font: inherit; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  #evalPanel input[type=text] { margin-bottom: 2px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .eClock { font-variant-numeric: tabular-nums; color: var(--text); text-transform: none; }
+  .eClock.late { color: #ff9b5e; }
+  .eQ { font-size: 18px; font-weight: 700; margin: 2px 0 12px; color: var(--accent); }
+  .eStep { margin: 12px 0 6px; }
+  .eMarked { padding: 8px 10px; border-radius: 8px; background: var(--panel2); border: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+  .eMarked.ok { border: 1px solid var(--ok); color: #9be9a8; }
+  .eOpts { display: flex; flex-direction: column; gap: 6px; }
+  .eOpt { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel2); cursor: pointer; font-size: 14px; }
+  .eOpt:has(input:checked) { border-color: var(--accent); background: #3b3420; }
+  .eOpt input { margin-top: 3px; accent-color: var(--accent); }
+  .eDica { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: #2f3a26; border: 1px solid #56703f; font-size: 14px; }
+  .eMuted { color: var(--muted); font-size: 13px; }
+  .eWarn { color: #ffb86b; font-size: 13px; }
+  .eLink { background: none; border: none; color: var(--muted); padding: 4px 6px; text-decoration: underline; font-size: 13px; }
+  .eLink:hover { background: none; color: var(--text); }
+  .eRow { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .eRight { text-align: right; margin-top: 14px; }
+  .eLbl { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+  .eTlx { margin: 10px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .eTlxT { font-weight: 700; display: flex; justify-content: space-between; }
+  .eTlxV { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .eTlxQ { font-size: 14px; color: var(--muted); margin: 2px 0 4px; }
+  .eAnch { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .eUntouched { opacity: .4; }
+  .eLik { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
+  .eLik label { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--panel2); cursor: pointer; text-align: center; }
+  .eLik label:has(input:checked) { border-color: var(--accent); background: #3b3420; }
+  .eLik input { accent-color: var(--accent); }
+  .eLik small { font-size: 11px; color: var(--muted); line-height: 1.2; }
+  .eSum { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 14px; }
+  .eSum th, .eSum td { padding: 6px; border-bottom: 1px solid var(--line); text-align: center; }
+  .eSum td:first-child { text-align: left; color: var(--muted); }
+  #evalModal { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #evalModal.show { display: flex; }
+  #evalModal .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; width: 460px; max-width: calc(100% - 24px); }
+  #evalModal h3 { margin: 0 0 8px; }
+  #evalModal input.err { border-color: #ff7b72; }
+  .iBlock { margin-top: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #20252c; }
+  .iBlockH { display: flex; align-items: center; font-weight: 700; color: var(--accent); }
+  .iTask { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--panel2); }
+  .iTask summary { cursor: pointer; font-size: 14px; padding: 4px 0; }
+  .iOk { color: var(--ok); font-size: 12px; margin-left: 4px; }
+  .iNo { color: #ffb86b; font-size: 12px; margin-left: 4px; }
+  .iChips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .iChip { display: inline-flex; align-items: center; gap: 2px; background: #3b3420; border: 1px solid var(--accent-d); border-radius: 12px;
+    padding: 2px 4px 2px 10px; font-size: 13px; cursor: pointer; }
+  .iChip .eLink { text-decoration: none; padding: 0 4px; }
+  /* ---------- Nomes sugeridos e grau de certeza ---------- */
+  .cert { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+  .cert.ok, .cert.meu { background: #6cb6ff; } .cert.a { background: var(--ok); } .cert.p { background: #e3c04a; } .cert.s { background: transparent; border: 1px solid var(--muted); }
+  .part .cert { width: 7px; height: 7px; }
+  #selCert { display: flex; align-items: center; gap: 7px; font-size: 13px; margin-top: 8px; }
+  #selFunc { font-size: 14px; line-height: 1.45; margin-top: 6px; }
+  #selFunc:empty { display: none; }
+  .legCert { display: grid; gap: 4px; font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .legCert div { display: flex; align-items: center; gap: 8px; }
+  .gHead .gNum { font-weight: 600; } .gHead .gDesc { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .gInfo { color: var(--muted); font-size: 13px; line-height: 1.4; margin-bottom: 8px; }
+  body.eval-on .gDesc, body.eval-on .gInfo, body.eval-on #selCert, body.eval-on #selFunc, body.eval-on .legCert { display: none !important; }
+  /* durante a avaliação o aluno não vê nomes de peças */
+  body.eval-on #secSearch, body.eval-on #secNames, body.eval-on .gBody .parts, body.eval-on #selName, body.eval-on #selOrig,
+  body.eval-on #btnRename, body.eval-on #btnConfirm, body.eval-on #hint, body.eval-on #vEval { display: none !important; }
+  body:not(.eval-on) #selEvalNote { display: none; }
+  body.instr-on #hint, body.instr-on #vEval { display: none; }
+  body.eval-on #toolbar, body.instr-on #toolbar, body.guia-on #toolbar { left: calc(50% - 212px); max-width: calc(100% - 448px); }
+  @media (max-width: 800px) {
+    body.eval-on #toolbar, body.instr-on #toolbar, body.guia-on #toolbar { left: 50%; max-width: calc(100% - 24px); }
+  }
+  /* Celular e tablet: motor e painel lado a lado (deitado) ou um acima do outro (em pé), sem sobrepor */
+  #evalFerr { display: none; }
+  #evalModal .card, #help .card { max-height: 94%; overflow-y: auto; }
+  @media (max-width: 1100px), (max-height: 500px) {
+    body.eval-on #side, body.instr-on #side, body.guia-on #side,
+    body.eval-on #toolbar, body.instr-on #toolbar, body.guia-on #toolbar, body.guia-on #fluxoLeg { display: none; }
+    body.eval-on #main, body.instr-on #main, body.guia-on #main { height: 100%; }
+    body.eval-on #evalPanel, body.instr-on #evalPanel, body.guia-on #guiaPanel { top: 0; left: 0; right: 0; bottom: 0; width: auto; max-width: none; border-radius: 0; }
+    body.eval-3d #evalFerr { display: block; position: absolute; top: 6px; left: 6px; z-index: 5; padding: 4px 8px 6px;
+      background: rgba(35,41,49,.88); border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
+    #evalFerr label { display: flex; align-items: center; gap: 8px; }
+    #evalFerr .slider { flex: 1; min-width: 0; }
+    #evalFerr div { display: flex; gap: 4px; }
+    #evalFerr button { padding: 6px 8px; min-height: 38px; font-size: 13px; }
+    #evalPanel .eHead { padding: 6px 14px; } #evalPanel .eFoot { padding: 8px 12px; }
+  }
+  @media (max-width: 1100px) and (orientation: portrait) {
+    body.eval-on #view, body.instr-on #view, body.guia-on #view { height: 45%; }
+    body.eval-3d #evalPanel, body.guia-on #guiaPanel { top: 45%; }
+    body.eval-3d #evalFerr { right: 6px; max-width: 420px; } #evalFerr button { flex: 1 1 auto; }
+  }
+  @media (max-width: 1100px) and (orientation: landscape), (max-height: 500px) and (orientation: landscape) {
+    body.eval-on #view, body.instr-on #view, body.guia-on #view { width: 54%; }
+    body.eval-3d #evalPanel, body.guia-on #guiaPanel { left: 54%; }
+    body.eval-3d #evalFerr { max-width: calc(54% - 12px); } #evalFerr div { flex-wrap: wrap; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./lib/three/build/three.module.js",
+    "three/addons/": "./lib/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <h1>Motor Arriel 2</h1>
+      <p>Visualizador 3D para manutenção</p>
+    </header>
+    <div id="sideScroll">
+
+      <section>
+        <h2>Transparência geral do motor</h2>
+        <div class="row">
+          <input id="globalOp" class="slider" type="range" min="0" max="100" value="100">
+          <span id="globalVal" class="val">0%</span>
+        </div>
+        <div class="btns">
+          <button id="btnShowAll" class="primary">Mostrar tudo</button>
+          <button id="btnResetAll" title="Volta todas as peças para opacas e visíveis">Restaurar peças</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Peça selecionada</h2>
+        <div id="selNone">👆 <b>Clique em uma peça</b> do motor (ou na lista abaixo) para selecioná-la e ajustar a transparência dela.</div>
+        <div id="selBox">
+          <div class="row">
+            <span id="selSwatch" class="swatch"></span>
+            <div style="flex:1">
+              <div id="selName"></div>
+              <div id="selOrig"></div>
+              <div id="selCert"></div>
+              <div id="selFunc"></div>
+              <div id="selEvalNote" style="font-weight:600">Peça marcada (nome oculto na avaliação)</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Transparência desta peça</div>
+          <div class="row">
+            <input id="selOp" class="slider" type="range" min="0" max="100" value="0">
+            <span id="selVal" class="val">0%</span>
+          </div>
+          <div class="btns">
+            <button id="btnHide">Ocultar peça</button>
+            <button id="btnIsolate" title="Esconde todas as outras peças">Só esta peça</button>
+            <button id="btnXray" title="Deixa todo o resto transparente">Ver através</button>
+            <button id="btnFocus" title="Centraliza a câmera nesta peça">Centralizar</button>
+          </div>
+          <div class="btns">
+            <button id="btnRename">✏️ Mudar nome</button>
+            <button id="btnConfirm" title="Use depois de conferir o nome no manual">✔ Confirmar nome</button>
+            <button id="btnDeselect">Desmarcar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="secSearch">
+        <h2>Procurar peça</h2>
+        <input id="search" type="search" placeholder="Digite o nome da peça…">
+        <div id="searchResults" style="margin-top:8px"></div>
+      </section>
+
+      <section>
+        <h2>Grupos de peças (por cor)</h2>
+        <div style="color:var(--muted);font-size:13px;margin-bottom:10px">Toque no 👁 para ocultar/mostrar o grupo. Toque no nome para abrir a lista de peças.</div>
+        <div class="legCert">
+          <div><span class="cert a"></span>Alta confiança: a forma e a posição deixam claro</div>
+          <div><span class="cert p"></span>Provável: boa evidência, falta conferir no manual</div>
+          <div><span class="cert s"></span>Sem identificação: nome ainda não definido</div>
+          <div><span class="cert ok"></span>Conferido pelo instrutor ou definido por você</div>
+        </div>
+        <div id="groups"></div>
+      </section>
+
+      <section id="secNames">
+        <h2>Nomes das peças</h2>
+        <div style="color:var(--muted);font-size:13px">Os nomes que já vêm no visualizador foram deduzidos do modelo 3D e não são da Safran. Os que você mudar ou confirmar ficam salvos neste navegador. Para todos verem, salve o arquivo e coloque-o na pasta do visualizador, no lugar de nomes_validados.json.</div>
+        <div class="btns">
+          <button id="btnExport">Salvar arquivo de nomes</button>
+          <button id="btnImport">Carregar arquivo de nomes</button>
+        </div>
+        <input id="importFile" type="file" accept=".json,application/json" style="display:none">
+      </section>
+    </div>
+  </aside>
+
+  <main id="main">
+    <canvas id="view"></canvas>
+    <div id="toolbar">
+      <button id="vReset" class="primary">⟲ Vista inicial</button>
+      <button id="vFront" title="Lado da entrada de ar">Frente</button>
+      <button id="vBack" title="Lado do escapamento">Trás</button>
+      <button id="vSide" title="Lado direito do motor">Lado</button>
+      <button id="vTop">Topo</button>
+      <button id="zIn" title="Aproximar">＋ Zoom</button>
+      <button id="zOut" title="Afastar">－ Zoom</button>
+      <button id="vSpin">↻ Girar sozinho</button>
+      <button id="vFull">⛶ Tela cheia</button>
+      <button id="vHelp">? Ajuda</button>
+    </div>
+    <div id="hint"><b>Arrastar</b>: girar · <b>Roda do mouse</b>: zoom · <b>Botão direito</b>: mover · <b>Clique</b>: selecionar peça · <b>Duplo clique</b>: centralizar</div>
+    <div id="toast"></div>
+    <div id="loading">
+      <div>Carregando o motor…</div>
+      <div id="bar"><div id="barFill"></div></div>
+      <div id="loadMsg" style="color:var(--muted);font-size:13px"></div>
+    </div>
+    <div id="help">
+      <div class="card">
+        <h3>Como usar</h3>
+        <table>
+          <tr><td>Girar</td><td>Arraste com o botão esquerdo do mouse (no tablet: 1 dedo)</td></tr>
+          <tr><td>Zoom</td><td>Roda do mouse, botões ＋/－ (no tablet: pinça com 2 dedos)</td></tr>
+          <tr><td>Mover</td><td>Arraste com o botão direito (no tablet: 2 dedos)</td></tr>
+          <tr><td>Selecionar</td><td>Clique em uma peça. Ela fica destacada em laranja.</td></tr>
+          <tr><td>Centralizar</td><td>Duplo clique em uma peça: a câmera gira em volta dela</td></tr>
+          <tr><td>Transparência</td><td>Use a barra "Transparência geral" ou a barra da peça selecionada</td></tr>
+          <tr><td>Ver por dentro</td><td>Selecione a peça e use "Ver através" ou "Só esta peça"</td></tr>
+          <tr><td>Instrução guiada</td><td>"🎓 Instrução guiada" ensina o motor passo a passo, no seu ritmo</td></tr>
+          <tr><td>Fluxo de ar</td><td>"💨 Fluxo de ar" liga/desliga a animação do ar passando pelo motor</td></tr>
+          <tr><td>Recomeçar</td><td>"Vista inicial" e "Mostrar tudo"</td></tr>
+        </table>
+        <div style="color:var(--muted);font-size:13px;margin-bottom:8px">Material didático. Os nomes das peças foram deduzidos do modelo 3D. Não substitui o manual de manutenção.</div>
+        <div style="color:var(--muted);font-size:13px">Atalhos: <b>Esc</b> desmarca · <b>H</b> oculta a peça · <b>R</b> vista inicial · <b>F</b> fluxo de ar</div>
+        <div style="text-align:right;margin-top:14px"><button id="helpClose" class="primary">Entendi</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const MODEL_URL = 'arriel2_engine_ultracompact.glb';
+const NAMES_KEY = 'arriel2_nomes_pecas_v1';
+
+// Cores por grupo de material (o arquivo original vem com todos os materiais pretos)
+const PALETTE = [
+  '#8f9aa6', '#b7bec7', '#c9a227', '#5e8fc7', '#c0703a', '#6fa86a', '#a779c9',
+  '#d4d4d4', '#4fb3b3', '#c95b6b', '#7d8a5a', '#d18f4a', '#6b7bd1', '#9c6b4a'
+];
+
+const $ = id => document.getElementById(id);
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#2b3038');
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 1000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.12;
+controls.screenSpacePanning = true;
+controls.autoRotateSpeed = 1.2;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444a55, 1.4));
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.9);
+scene.add(keyLight, fillLight);
+// luzes acompanham a câmera para o motor estar sempre bem iluminado
+camera.add(keyLight); keyLight.position.set(1, 1.2, 0.5);
+camera.add(fillLight); fillLight.position.set(-1, -0.4, -0.3);
+scene.add(camera);
+
+const telaPequena = matchMedia('(max-width: 1100px), (max-height: 500px)');   // igual ao @media do estilo
+let desvio = 0;   // desloca o motor para a esquerda quando há um painel à direita
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (desvio && !telaPequena.matches) camera.setViewOffset(w, h, desvio, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+
+// ---------- Estado ----------
+const parts = [];          // { mesh, id, orig, group, op (0..1), visible }
+const groups = [];         // { idx, color, parts:[], op, visible, el }
+let globalOp = 1;
+let selected = null;
+let modelRoot, modelCenter = new THREE.Vector3(), modelRadius = 1;
+let customNames = {};
+try { customNames = JSON.parse(localStorage.getItem(NAMES_KEY) || '{}'); } catch { customNames = {}; }
+
+// Nomes que acompanham o visualizador (deduzidos da geometria) e nomes validados pelo instrutor.
+// Ordem de prioridade: nome dado neste navegador > validado pelo instrutor > sugerido > código do arquivo.
+let suggested = { grupos: {}, pecas: {} }, validated = {};
+async function lerJson(url, padrao) {
+  try { const r = await fetch(url + '?t=' + Date.now()); return r.ok ? await r.json() : padrao; } catch (e) { console.warn(url, e); return padrao; }
+}
+const namesReady = Promise.all([lerJson('nomes_pecas.json', suggested), lerJson('nomes_validados.json', {})])
+  .then(([s, v]) => { if (s && s.pecas) suggested = s; if (v && typeof v === 'object') validated = v; });
+
+const noPcDoInstrutor = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);   // aluno não confirma nomes
+const displayName = p => customNames[p.id] || validated[p.id] || suggested.pecas[p.id]?.n || `Peça sem identificação (${p.orig})`;
+const temNome = p => !!(customNames[p.id] || validated[p.id] || suggested.pecas[p.id]);
+const CERT = { ok: 'Confirmado pelo instrutor', meu: 'Nome definido neste navegador', a: 'Alta confiança', p: 'Provável: conferir no manual', s: 'Sem identificação: conferir no manual' };
+const certOf = p => customNames[p.id] ? 'meu' : validated[p.id] ? 'ok' : suggested.pecas[p.id]?.c || 's';
+
+// ---------- Carregar modelo ----------
+const loader = new GLTFLoader();
+loader.load(MODEL_URL, async gltf => {
+  await namesReady;
+  modelRoot = gltf.scene;
+  const matIndex = new Map();
+  const usedIds = new Map();
+  modelRoot.traverse(o => {
+    if (!o.isMesh) return;
+    const srcMat = o.material;
+    let gi = matIndex.get(srcMat);
+    if (gi === undefined) { gi = matIndex.size; matIndex.set(srcMat, gi); }
+    let g = groups[gi];
+    if (!g) {
+      g = groups[gi] = { idx: gi, color: PALETTE[gi % PALETTE.length], parts: [], op: 1, visible: true };
+    }
+    const mat = new THREE.MeshStandardMaterial({
+      color: g.color, metalness: 0.35, roughness: 0.5, side: THREE.DoubleSide,
+    });
+    o.material = mat;
+    const orig = o.name || ('Peça ' + (parts.length + 1));
+    // id estável para salvar nomes (nome original + repetição)
+    const n = (usedIds.get(orig) || 0) + 1; usedIds.set(orig, n);
+    const id = n > 1 ? `${orig}#${n}` : orig;
+    const p = { mesh: o, id, orig, group: g, op: 1, visible: true };
+    o.userData.part = p;
+    parts.push(p); g.parts.push(p);
+  });
+  // ordena grupos por número de peças (maior primeiro) e nomeia
+  groups.sort((a, b) => b.parts.length - a.parts.length);
+  groups.forEach((g, i) => { g.label = 'Grupo ' + (i + 1); g.idxLabel = i + 1; });
+  scene.add(modelRoot);
+
+  const box = new THREE.Box3().setFromObject(modelRoot);
+  const sphere = box.getBoundingSphere(new THREE.Sphere());
+  modelCenter.copy(sphere.center); modelRadius = sphere.radius;
+  camera.near = modelRadius / 200; camera.far = modelRadius * 50; camera.updateProjectionMatrix();
+  controls.minDistance = modelRadius * 0.05; controls.maxDistance = modelRadius * 12;
+
+  buildGroupsUI();
+  applyAll();
+  setView('reset', false);
+  $('loading').style.display = 'none';
+  if (!localStorage.getItem('arriel2_help_visto')) { $('help').classList.add('show'); localStorage.setItem('arriel2_help_visto', '1'); }
+}, ev => {
+  if (ev.total) {
+    const pct = Math.round(ev.loaded / ev.total * 100);
+    $('barFill').style.width = pct + '%';
+    $('loadMsg').textContent = pct + '%';
+  }
+}, err => {
+  console.error(err);
+  $('loadMsg').innerHTML = '<span style="color:#ff7b72">Não foi possível carregar o modelo.<br>Abra esta página pelo servidor (iniciar_servidor.py), e não com duplo clique no arquivo.</span>';
+});
+
+// ---------- Aplicar transparência ----------
+function applyPart(p) {
+  const op = globalOp * p.group.op * p.op;
+  const show = p.visible && p.group.visible && op > 0.01;
+  const m = p.mesh.material;
+  m.color.set(p.cor || p.group.color);
+  p.mesh.visible = show;
+  const transparent = op < 0.999;
+  if (m.transparent !== transparent) { m.transparent = transparent; m.needsUpdate = true; }
+  m.opacity = op;
+  m.depthWrite = !transparent;
+  const isSel = p === selected;
+  m.emissive.set(isSel ? '#ff7a00' : '#000000');
+  m.emissiveIntensity = isSel ? 0.55 : 0;
+  p.mesh.renderOrder = transparent ? 1 : 0;
+}
+function applyAll() { parts.forEach(applyPart); refreshListStates(); }
+
+const pct = v => Math.round((1 - v) * 100) + '%'; // mostramos "transparência", não opacidade
+
+// barra mostra transparência: esquerda = sólido, direita = invisível
+function setGlobalSlider(v) { globalOp = v; $('globalOp').value = Math.round((1 - v) * 100); $('globalVal').textContent = pct(v); }
+$('globalOp').oninput = e => { setGlobalSlider(1 - e.target.value / 100); applyAll(); };
+setGlobalSlider(1);
+
+// ---------- Seleção ----------
+function select(p, scroll = true) {
+  const prev = selected;
+  selected = p;
+  if (prev) applyPart(prev);
+  if (p) applyPart(p);
+  $('selNone').style.display = p ? 'none' : 'block';
+  $('selBox').style.display = p ? 'block' : 'none';
+  if (p) {
+    $('selName').textContent = displayName(p);
+    const s = suggested.pecas[p.id], c = certOf(p), mudou = s && displayName(p) !== s.n;
+    $('selOrig').textContent = 'Código no arquivo: ' + p.orig + ' · ' + p.group.label + (s?.m ? ' · ' + s.m : '');
+    $('selCert').innerHTML = c ? `<span class="cert ${c}"></span>${CERT[c]}` : '';
+    $('selFunc').textContent = s?.f && !mudou ? s.f : '';
+    $('btnConfirm').style.display = noPcDoInstrutor ? '' : 'none';
+    $('btnConfirm').disabled = c === 'ok' || c === 'meu' || c === 's';
+    $('selSwatch').style.background = p.group.color;
+    $('selOp').value = Math.round((1 - p.op) * 100);
+    $('selVal').textContent = pct(p.op);
+  }
+  refreshListStates(scroll);
+  window.dispatchEvent(new Event('viewer-selecao'));
+}
+$('selOp').oninput = e => {
+  if (!selected) return;
+  selected.op = 1 - e.target.value / 100;
+  if (selected.op > 0.01) selected.visible = true;
+  $('selVal').textContent = pct(selected.op);
+  applyPart(selected); refreshListStates(false);
+};
+$('btnHide').onclick = () => { if (!selected) return; selected.visible = false; applyPart(selected); refreshListStates(false); toast('Peça ocultada'); };
+$('btnIsolate').onclick = () => {
+  if (!selected) return;
+  parts.forEach(p => { p.visible = p === selected; });
+  selected.op = 1; selected.group.visible = true; selected.group.op = 1;
+  if (globalOp < 0.2) setGlobalSlider(1);
+  applyAll(); select(selected, false); focusPart(selected);
+};
+$('btnXray').onclick = () => {
+  if (!selected) return;
+  parts.forEach(p => { p.visible = true; p.op = p === selected ? 1 : 0.15; });
+  groups.forEach(g => { g.visible = true; g.op = 1; updateGroupUI(g); });
+  setGlobalSlider(1);
+  applyAll(); select(selected, false);
+};
+$('btnFocus').onclick = () => selected && focusPart(selected);
+$('btnDeselect').onclick = () => select(null);
+$('btnRename').onclick = () => {
+  if (!selected) return;
+  const n = prompt('Nome para esta peça (deixe vazio para voltar ao nome que veio com o visualizador):', temNome(selected) ? displayName(selected) : '');
+  if (n === null) return;
+  if (n.trim() === displayName(selected)) return;   // confirmar é no outro botão
+  if (n.trim()) customNames[selected.id] = n.trim(); else delete customNames[selected.id];
+  localStorage.setItem(NAMES_KEY, JSON.stringify(customNames));
+  rebuildPartLists(); select(selected, false); toast('Nome salvo');
+};
+$('btnConfirm').onclick = () => {
+  if (!selected) return;
+  customNames[selected.id] = displayName(selected);
+  localStorage.setItem(NAMES_KEY, JSON.stringify(customNames));
+  rebuildPartLists(); select(selected, false); toast('Nome confirmado');
+};
+
+$('btnShowAll').onclick = () => {
+  parts.forEach(p => { p.visible = true; });
+  groups.forEach(g => { g.visible = true; updateGroupUI(g); });
+  applyAll(); toast('Todas as peças visíveis');
+};
+function resetParts() {
+  parts.forEach(p => { p.visible = true; p.op = 1; p.cor = null; });
+  groups.forEach(g => { g.visible = true; g.op = 1; updateGroupUI(g); });
+  setGlobalSlider(1); applyAll();
+}
+$('btnResetAll').onclick = () => { resetParts(); select(selected, false); toast('Peças restauradas'); };
+
+// ---------- Clique no modelo ----------
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let downPos = null;
+function pick(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(parts.filter(p => p.mesh.visible).map(p => p.mesh), false);
+  // ignora peças quase invisíveis para poder clicar "através" delas
+  const hit = hits.find(h => h.object.material.opacity > 0.3) || hits[0];
+  return hit ? hit.object.userData.part : null;
+}
+canvas.addEventListener('pointerdown', e => { downPos = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e => {
+  if (!downPos || e.button !== 0) return;
+  const moved = Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]);
+  downPos = null;
+  if (moved > 6) return;
+  select(pick(e));
+});
+canvas.addEventListener('dblclick', e => { const p = pick(e); if (p) { select(p); focusPart(p); } });
+
+// ---------- Câmera ----------
+let anim = null;
+function animateCamera(toPos, toTarget, ms = 600) {
+  const fromPos = camera.position.clone(), fromTarget = controls.target.clone();
+  const t0 = performance.now();
+  anim = t => {
+    let k = Math.min(1, (t - t0) / ms); k = k * (2 - k);
+    camera.position.lerpVectors(fromPos, toPos, k);
+    controls.target.lerpVectors(fromTarget, toTarget, k);
+    if (k >= 1) anim = null;
+  };
+}
+// largura livre / altura: menor que 1.3 pede mais distância para tudo caber
+function afastar() {
+  const w = canvas.clientWidth - (telaPequena.matches ? 0 : 2 * desvio);
+  return Math.max(1, 1.3 / (w / canvas.clientHeight));
+}
+function setView(kind, smooth = true) {
+  const d = modelRadius * 1.9 * (desvio ? afastar() : 1);
+  const dirs = {
+    reset: new THREE.Vector3(1, 0.6, 1.2),
+    front: new THREE.Vector3(0, 0, -1),   // entrada de ar
+    back: new THREE.Vector3(0, 0, 1),     // escapamento
+    side: new THREE.Vector3(1, 0, 0),
+    top: new THREE.Vector3(0, 1, 0.0001),
+  };
+  const pos = modelCenter.clone().add(dirs[kind].normalize().multiplyScalar(d));
+  if (smooth) animateCamera(pos, modelCenter.clone());
+  else { camera.position.copy(pos); controls.target.copy(modelCenter); controls.update(); }
+}
+function focusPart(p) {
+  const b = new THREE.Box3().setFromObject(p.mesh);
+  const s = b.getBoundingSphere(new THREE.Sphere());
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  const dist = Math.max(s.radius * 3.2, modelRadius * 0.15);
+  animateCamera(s.center.clone().add(dir.multiplyScalar(dist)), s.center.clone());
+}
+function zoom(f) {
+  const dir = camera.position.clone().sub(controls.target);
+  const len = THREE.MathUtils.clamp(dir.length() * f, controls.minDistance, controls.maxDistance);
+  animateCamera(controls.target.clone().add(dir.setLength(len)), controls.target.clone(), 250);
+}
+$('vReset').onclick = () => setView('reset');
+$('vFront').onclick = () => setView('front');
+$('vBack').onclick = () => setView('back');
+$('vSide').onclick = () => setView('side');
+$('vTop').onclick = () => setView('top');
+$('zIn').onclick = () => zoom(0.7);
+$('zOut').onclick = () => zoom(1.4);
+$('vSpin').onclick = e => { controls.autoRotate = !controls.autoRotate; e.currentTarget.classList.toggle('on', controls.autoRotate); };
+$('vFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$('vHelp').onclick = () => $('help').classList.add('show');
+$('helpClose').onclick = () => $('help').classList.remove('show');
+$('help').onclick = e => { if (e.target.id === 'help') $('help').classList.remove('show'); };
+
+window.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'Escape') { select(null); $('help').classList.remove('show'); }
+  if (e.key === 'h' || e.key === 'H') $('btnHide').click();
+  if (e.key === 'r' || e.key === 'R') setView('reset');
+});
+
+// ---------- Lista de grupos e peças ----------
+function partRow(p) {
+  const d = document.createElement('div');
+  d.className = 'part'; d.dataset.id = p.id;
+  d.innerHTML = `<span class="swatch" style="background:${p.group.color}"></span><span class="cert ${certOf(p)}" title="${CERT[certOf(p)] || ''}"></span><span class="pName"></span><button class="eye" title="Mostrar/ocultar">👁</button>`;
+  d.querySelector('.pName').textContent = displayName(p);
+  d.querySelector('.eye').onclick = ev => {
+    ev.stopPropagation();
+    p.visible = !p.visible || p.op < 0.01; if (p.visible && p.op < 0.01) p.op = 1;
+    applyPart(p); refreshListStates(false);
+    if (p === selected) select(p, false);
+  };
+  d.onclick = () => select(p);
+  d.ondblclick = () => focusPart(p);
+  p.rows = p.rows || []; p.rows.push(d);
+  return d;
+}
+function buildGroupsUI() {
+  const host = $('groups'); host.innerHTML = '';
+  groups.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'group';
+    el.innerHTML = `
+      <div class="gHead">
+        <span class="arrow">▶</span>
+        <span class="swatch" style="background:${g.color}"></span>
+        <span class="gName"><span class="gNum">${g.label}</span><span class="gDesc"></span></span>
+        <span class="gCount">${g.parts.length} peças</span>
+        <button class="eye" title="Mostrar/ocultar grupo">👁</button>
+      </div>
+      <div class="gBody">
+        <div class="gInfo"></div>
+        <div style="color:var(--muted);font-size:13px">Transparência do grupo</div>
+        <div class="row"><input class="slider gOp" type="range" min="0" max="100" value="0"><span class="val gVal">0%</span></div>
+        <div class="parts"></div>
+      </div>`;
+    g.el = el;
+    const info = suggested.grupos[g.idxLabel];
+    if (info) { el.querySelector('.gDesc').textContent = info.n; const sem = g.parts.filter(p => !temNome(p)).length;
+      el.querySelector('.gInfo').textContent = info.d + (sem ? ` Peças ainda sem identificação: ${sem} de ${g.parts.length}.` : ''); }
+    el.querySelector('.gHead').onclick = () => el.classList.toggle('open');
+    el.querySelector('.gHead .eye').onclick = ev => { ev.stopPropagation(); g.visible = !g.visible; updateGroupUI(g); g.parts.forEach(applyPart); };
+    el.querySelector('.gOp').oninput = ev => { g.op = 1 - ev.target.value / 100; if (g.op > 0.01) g.visible = true; updateGroupUI(g); g.parts.forEach(applyPart); };
+    host.appendChild(el);
+  });
+  rebuildPartLists();
+}
+function rebuildPartLists() {
+  parts.forEach(p => { p.rows = []; });
+  groups.forEach(g => {
+    const list = g.el.querySelector('.parts'); list.innerHTML = '';
+    [...g.parts].sort((a, b) => displayName(a).localeCompare(displayName(b), 'pt-BR', { numeric: true }))
+      .forEach(p => list.appendChild(partRow(p)));
+  });
+  runSearch();
+  refreshListStates(false);
+}
+function updateGroupUI(g) {
+  if (!g.el) return;
+  g.el.querySelector('.gHead .eye').classList.toggle('off', !g.visible);
+  g.el.querySelector('.gOp').value = Math.round((1 - g.op) * 100);
+  g.el.querySelector('.gVal').textContent = pct(g.op);
+}
+function refreshListStates(scroll = false) {
+  parts.forEach(p => (p.rows || []).forEach(r => {
+    const hidden = !p.visible || p.op < 0.01;
+    r.classList.toggle('sel', p === selected);
+    r.classList.toggle('hidden', hidden);
+    r.querySelector('.eye').classList.toggle('off', hidden);
+  }));
+  if (scroll && selected && selected.rows && selected.rows[0]) {
+    const gEl = selected.group.el; gEl.classList.add('open');
+    selected.rows[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+// ---------- Busca ----------
+function runSearch() {
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // busca sem acento
+  const q = norm($('search').value.trim());
+  const host = $('searchResults'); host.innerHTML = '';
+  parts.forEach(p => { if (p.rows) p.rows = p.rows.filter(r => !r.isSearch); });
+  if (!q) return;
+  const found = parts.filter(p => norm(displayName(p)).includes(q) || norm(p.orig).includes(q)).slice(0, 40);
+  if (!found.length) { host.innerHTML = '<div style="color:var(--muted);font-size:13px">Nenhuma peça encontrada.</div>'; return; }
+  found.forEach(p => { const r = partRow(p); r.isSearch = true; host.appendChild(r); });
+  refreshListStates(false);
+}
+$('search').oninput = runSearch;
+
+// ---------- Exportar / importar nomes ----------
+$('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify({ ...validated, ...customNames }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nomes_validados.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('btnImport').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    Object.assign(customNames, data);
+    localStorage.setItem(NAMES_KEY, JSON.stringify(customNames));
+    rebuildPartLists(); if (selected) select(selected, false);
+    toast(Object.keys(data).length + ' nomes carregados');
+  } catch { alert('Arquivo de nomes inválido.'); }
+  e.target.value = '';
+};
+
+// ---------- Aviso ----------
+let toastT;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 1600);
+}
+
+// ---------- API para o modo avaliação (avaliacao.js) ----------
+const frameHooks = [];
+window.viewer = {
+  getSelected: () => selected,
+  select: p => select(p, false),
+  nameOf: p => displayName(p),
+  partById: id => parts.find(p => p.id === id) || null,
+  nameById: id => { const p = parts.find(q => q.id === id); return p ? displayName(p) : id + ' (não encontrada)'; },
+  resetParts, setView, focusPart, toast,
+  // usados pelo fluxo de ar (fluxo.js)
+  scene, pronto: () => !!modelRoot,
+  getGlobalOp: () => globalOp,
+  setGlobalOp: v => { setGlobalSlider(v); applyAll(); },
+  onFrame: f => frameHooks.push(f),
+  // usados pela instrução guiada (guia.js)
+  desviar(px) { desvio = px; resize(); },
+  // cores: { id: cor }. O que não estiver na lista fica quase transparente.
+  destacar(cores, fundo = 0.07) {
+    parts.forEach(p => { p.cor = cores[p.id] || null; p.op = p.cor ? 1 : fundo; p.visible = true; });
+    groups.forEach(g => { g.visible = true; g.op = 1; updateGroupUI(g); });
+    setGlobalSlider(1); applyAll();
+  },
+  // câmera olhando para um conjunto de peças a partir de uma direção [x, y, z]
+  olhar(ids, dir, folga = 2.6) {
+    const b = new THREE.Box3();
+    parts.forEach(p => { if (ids.includes(p.id)) b.expandByObject(p.mesh); });
+    if (b.isEmpty()) return setView('reset');
+    const s = b.getBoundingSphere(new THREE.Sphere());
+    const f = folga * afastar();
+    animateCamera(s.center.clone().add(new THREE.Vector3(...dir).normalize().multiplyScalar(s.radius * f)), s.center.clone());
+  },
+};
+
+// ---------- Loop ----------
+renderer.setAnimationLoop(t => {
+  if (anim) anim(t);
+  controls.update();
+  frameHooks.forEach(f => f(t, renderer, camera));
+  renderer.render(scene, camera);
+});
+</script>
+<script type="module" src="fluxo.js"></script>
+<script type="module" src="guia.js"></script>
+<script type="module" src="avaliacao.js"></script>
+</body>
+</html>

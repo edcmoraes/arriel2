@@ -1,0 +1,213 @@
+{
+  "versao": 1,
+  "observacao": "RASCUNHO: os módulos, as dicas, as diferenças entre o Arriel 1 e o Arriel 2 e as peças corretas precisam ser conferidos pelo instrutor com o manual da variante usada no curso (2B, 2B1, 2C, 2D etc.). As peças corretas usam só nomes de alta confiança ou prováveis, deduzidos do modelo 3D.",
+  "treino": true,
+  "blocos": [
+    {
+      "titulo": "Identificação de componentes",
+      "instrucao": "Encontre cada peça no motor 3D. Gire, aproxime e use a transparência para ver as peças internas. Depois diga a qual módulo a peça pertence.",
+      "tempo_sugerido_min": 10,
+      "embaralhar": false,
+      "tarefas": [
+        {
+          "pergunta": "Localize o COMPRESSOR AXIAL.",
+          "pecas_corretas": [
+            "Sphere01"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 1,
+          "dica": "Siga o caminho do ar: entrada de ar → compressor axial → compressor centrífugo → câmara de combustão → turbina do gerador de gás → turbina livre → escapamento.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize o COMPRESSOR CENTRÍFUGO.",
+          "pecas_corretas": [
+            "Line01"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 2,
+          "dica": "Fica logo depois do compressor axial, antes da câmara de combustão. Use a transparência para ver por dentro da carcaça.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize a CÂMARA DE COMBUSTÃO ANULAR.",
+          "pecas_corretas": [
+            "Object01"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 2,
+          "dica": "É um anel em volta do eixo, entre o compressor centrífugo e a turbina do gerador de gás.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize a TURBINA DO GERADOR DE GÁS.",
+          "pecas_corretas": [
+            "Object12"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 2,
+          "dica": "Fica logo depois da câmara de combustão. É ela que aciona os compressores.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize a TURBINA LIVRE (turbina de potência).",
+          "pecas_corretas": [
+            "Object09"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 3,
+          "dica": "Fica depois da turbina do gerador de gás, perto do escapamento. Ela não está ligada aos compressores.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize a CAIXA DE REDUÇÃO.",
+          "pecas_corretas": [
+            "Cylinder245"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 4,
+          "dica": "É de onde sai o eixo de potência que vai para a transmissão do helicóptero.",
+          "pedir_explicacao": false
+        },
+        {
+          "pergunta": "Localize a CAIXA DE ACESSÓRIOS.",
+          "pecas_corretas": [
+            "Cylinder239",
+            "Object18"
+          ],
+          "pergunta_opcoes": "A qual módulo esta peça pertence?",
+          "opcoes": [
+            "Módulo 01 – Eixo de transmissão e caixa de acessórios",
+            "Módulo 02 – Compressor axial",
+            "Módulo 03 – Gerador de gás",
+            "Módulo 04 – Turbina livre",
+            "Módulo 05 – Caixa de redução"
+          ],
+          "correta": 0,
+          "dica": "É onde ficam montados bombas, arranque-gerador e outros acessórios.",
+          "pedir_explicacao": false
+        }
+      ]
+    },
+    {
+      "titulo": "Diferenças em relação ao Arriel 1",
+      "instrucao": "Para cada item, aponte no Arriel 2 onde está a mudança, escolha o que mudou em relação ao Arriel 1 e explique com suas palavras.",
+      "tempo_sugerido_min": 10,
+      "embaralhar": true,
+      "tarefas": [
+        {
+          "pergunta": "Localize a TURBINA DO GERADOR DE GÁS do Arriel 2.",
+          "pecas_corretas": [
+            "Object12"
+          ],
+          "pergunta_opcoes": "O que mudou em relação ao Arriel 1?",
+          "opcoes": [
+            "Passou de 2 estágios (Arriel 1) para 1 estágio (Arriel 2)",
+            "Passou de 1 estágio (Arriel 1) para 2 estágios (Arriel 2)",
+            "Passou a ser uma turbina centrífuga",
+            "Não mudou"
+          ],
+          "correta": 0,
+          "dica": "Conte os discos com palhetas logo depois da câmara de combustão.",
+          "pedir_explicacao": true
+        },
+        {
+          "pergunta": "Localize a UNIDADE DE CONTROLE / DOSAGEM DE COMBUSTÍVEL do Arriel 2.",
+          "pecas_corretas": [
+            "Object436",
+            "Object438"
+          ],
+          "pergunta_opcoes": "O que mudou em relação ao Arriel 1?",
+          "opcoes": [
+            "Arriel 1 com controle hidromecânico; Arriel 2 com controle eletrônico digital (FADEC)",
+            "Arriel 1 com FADEC; Arriel 2 com controle hidromecânico",
+            "Os dois usam FADEC, sem diferença",
+            "O Arriel 2 não tem controle automático de combustível"
+          ],
+          "correta": 0,
+          "dica": "Procure a unidade montada no motor ligada às linhas de combustível.",
+          "pedir_explicacao": true
+        },
+        {
+          "pergunta": "Localize o CONJUNTO DE COMPRESSORES do Arriel 2.",
+          "pecas_corretas": [
+            "Sphere01",
+            "Line01"
+          ],
+          "pergunta_opcoes": "O que mudou em relação ao Arriel 1?",
+          "opcoes": [
+            "Mesma arquitetura (1 axial + 1 centrífugo), redesenhada para mais vazão de ar e maior razão de compressão",
+            "O Arriel 2 tem 2 compressores centrífugos e nenhum axial",
+            "O Arriel 2 não tem compressor axial",
+            "Não mudou nada"
+          ],
+          "correta": 0,
+          "dica": "Compare quantos estágios existem e de que tipo eles são.",
+          "pedir_explicacao": true
+        },
+        {
+          "pergunta": "Localize a TURBINA LIVRE do Arriel 2.",
+          "pecas_corretas": [
+            "Object09"
+          ],
+          "pergunta_opcoes": "Comparando com o Arriel 1:",
+          "opcoes": [
+            "Continua com 1 estágio",
+            "Passou de 1 para 2 estágios",
+            "Passou de 2 para 1 estágio",
+            "Foi unida à turbina do gerador de gás"
+          ],
+          "correta": 0,
+          "dica": "Conte os estágios depois da turbina do gerador de gás.",
+          "pedir_explicacao": true
+        }
+      ]
+    }
+  ],
+  "itens_extras": [
+    "O modelo 3D me ajudou a entender as diferenças em relação ao Arriel 1.",
+    "Eu me sinto preparado para reconhecer essas peças no motor real."
+  ]
+}

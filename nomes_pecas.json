@@ -1,0 +1,1606 @@
+{
+"grupos": {
+"1": {
+"n": "Carcaças, suportes e parafusos",
+"d": "Grupo misto: reúne as carcaças principais e quase todos os parafusos."
+},
+"2": {
+"n": "Tubulações, conexões e cabos",
+"d": "Grupo misto: tubos de óleo, combustível e ar, conectores e cabos."
+},
+"3": {
+"n": "Chicotes elétricos e unidade de combustível",
+"d": "Grupo misto: cabos elétricos, unidade de combustível, válvula de sangria e corpos de filtro."
+},
+"4": {
+"n": "Faixas de identificação dos conectores",
+"d": "Faixas de cor que ajudam a identificar os conectores."
+},
+"5": {
+"n": "Conjuntos rotativos",
+"d": "Rotores, eixos, engrenagens e rolamentos. Inclui algumas partes fixas ligadas aos mancais."
+},
+"6": {
+"n": "Tampas e tampões",
+"d": "Peças pequenas que fecham tomadas e bocais."
+},
+"7": {
+"n": "Abraçadeiras",
+"d": "Prendem os chicotes e os tubos ao motor."
+},
+"8": {
+"n": "Conectores, mangueiras e saídas da ignição",
+"d": "Grupo misto: partes da ignição e mangueiras do redutor."
+},
+"9": {
+"n": "Caixa de ignição",
+"d": "A caixa e os parafusos dela."
+},
+"10": {
+"n": "Caixa de redução e suportes",
+"d": "Grupo misto: carcaça do redutor e suporte da caixa de ignição."
+},
+"11": {
+"n": "Escapamento",
+"d": "Duto, flange, olhal e anel da turbina."
+},
+"12": {
+"n": "Anéis da turbina livre e borda do escapamento",
+"d": "Anéis da carcaça e contorno de saída."
+},
+"13": {
+"n": "Placas de identificação",
+"d": "Placas da caixa de ignição e da válvula de sangria."
+},
+"14": {
+"n": "Eletroválvulas de combustível",
+"d": "Uma de cada lado do bloco de válvulas."
+}
+},
+"pecas": {
+"Box04": {
+"n": "Palhetas do difusor axial (estator)",
+"c": "a",
+"f": "Palhetas fixas atrás do rotor axial: endireitam o ar e transformam velocidade em pressão.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Box20": {
+"n": "Suporte da caixa de conexão elétrica",
+"c": "p"
+},
+"Box22": {
+"n": "Junção do chicote dos termopares – esquerda",
+"c": "p"
+},
+"Box23": {
+"n": "Junção do chicote dos termopares – direita",
+"c": "p"
+},
+"Box24": {
+"n": "Caixa de ignição",
+"c": "p",
+"f": "Gera a alta tensão para as velas. Tem dois cabos de saída e um conector de alimentação."
+},
+"Box26": {
+"n": "Suporte da caixa de ignição",
+"c": "p"
+},
+"Cylinder03": {
+"n": "Engrenagem intermediária (roda grande)",
+"c": "a",
+"f": "Recebe o movimento do pinhão de entrada.",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Cylinder04": {
+"n": "Tubo de proteção do eixo de transmissão",
+"c": "a",
+"f": "Cobre o eixo e une a caixa de redução à caixa de acessórios.",
+"m": "Módulo 01 – Eixo de transmissão e caixa de acessórios"
+},
+"Cylinder05": {
+"n": "Luva de proteção do cabo de ignição 2",
+"c": "p"
+},
+"Cylinder06": {
+"n": "Duto de escapamento",
+"c": "a",
+"f": "Leva os gases para fora, depois da turbina livre. Não pertence a nenhum módulo."
+},
+"Cylinder07": {
+"n": "Proteção térmica sob o escapamento",
+"c": "p",
+"f": "Separa o calor do escapamento da caixa de redução."
+},
+"Cylinder239": {
+"n": "Caixa de acessórios – carcaça dianteira",
+"c": "a",
+"f": "Aloja as engrenagens que acionam os acessórios, movidas pelo gerador de gás.",
+"m": "Módulo 01 – Eixo de transmissão e caixa de acessórios"
+},
+"Cylinder241": {
+"n": "Engrenagem de saída",
+"c": "a",
+"f": "Última redução. Aciona o eixo de transmissão de potência.",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Cylinder242": {
+"n": "Eixo de transmissão de potência",
+"c": "a",
+"f": "Leva a potência da caixa de redução para a frente do motor.",
+"m": "Módulo 01 – Eixo de transmissão e caixa de acessórios"
+},
+"Cylinder245": {
+"n": "Carcaça da caixa de redução",
+"c": "a",
+"f": "Aloja as engrenagens que reduzem a rotação da turbina livre.",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Cylinder247": {
+"n": "Filtro de combustível – base",
+"c": "p"
+},
+"Cylinder248": {
+"n": "Filtro de óleo – corpo",
+"c": "p"
+},
+"Cylinder252": {
+"n": "Conector da caixa de conexão elétrica 2",
+"c": "p"
+},
+"Cylinder253": {
+"n": "Conector da caixa de conexão elétrica 3",
+"c": "p"
+},
+"Cylinder254": {
+"n": "Conector da caixa de conexão elétrica 1",
+"c": "p"
+},
+"Cylinder258": {
+"n": "Termopar 7",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder259": {
+"n": "Termopar 6",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder260": {
+"n": "Termopar 5",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder261": {
+"n": "Termopar 4",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder262": {
+"n": "Parafusos da conexão superior do mancal",
+"c": "p"
+},
+"Cylinder265": {
+"n": "Vela de ignição – esquerda",
+"c": "p",
+"f": "Produz a faísca que inicia a queima na partida."
+},
+"Cylinder269": {
+"n": "Parafusos da conexão direita do mancal",
+"c": "p"
+},
+"Cylinder270": {
+"n": "Termopar 1",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder272": {
+"n": "Termopar 2",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder273": {
+"n": "Termopar 3",
+"c": "p",
+"f": "Mede a temperatura dos gases entre as duas turbinas."
+},
+"Cylinder276": {
+"n": "Válvula de sangria – corpo",
+"c": "p",
+"f": "Alivia ar do compressor em baixa rotação para evitar o estol do compressor (surge)."
+},
+"Cylinder281": {
+"n": "Abraçadeira de chicote ou tubo 7",
+"c": "a"
+},
+"Cylinder282": {
+"n": "Abraçadeira de chicote ou tubo 8",
+"c": "a"
+},
+"Cylinder283": {
+"n": "Abraçadeira de chicote ou tubo 6",
+"c": "a"
+},
+"Cylinder289": {
+"n": "Abraçadeira de chicote ou tubo 9",
+"c": "a"
+},
+"Cylinder290": {
+"n": "Abraçadeira de chicote ou tubo 10",
+"c": "a"
+},
+"Cylinder291": {
+"n": "Abraçadeira de chicote ou tubo 1",
+"c": "a"
+},
+"Cylinder292": {
+"n": "Abraçadeira de chicote ou tubo 2",
+"c": "a"
+},
+"Cylinder293": {
+"n": "Abraçadeira de chicote ou tubo 4",
+"c": "a"
+},
+"Cylinder294": {
+"n": "Abraçadeira de chicote ou tubo 5",
+"c": "a"
+},
+"Cylinder295": {
+"n": "Abraçadeira de chicote ou tubo 3",
+"c": "a"
+},
+"Cylinder297": {
+"n": "Luva de proteção do cabo de ignição 1",
+"c": "p"
+},
+"Cylinder298": {
+"n": "Presilha do cabo de ignição",
+"c": "p"
+},
+"Cylinder300": {
+"n": "Luva de proteção do cabo de ignição 3",
+"c": "p"
+},
+"Cylinder301": {
+"n": "Conector de alimentação da caixa de ignição",
+"c": "p"
+},
+"Cylinder33": {
+"n": "Olhal de içamento traseiro",
+"c": "p"
+},
+"Line01": {
+"n": "Rotor do compressor centrífugo",
+"c": "a",
+"f": "Segundo estágio de compressão. O ar entra pelo centro e sai pela borda com mais pressão.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"Line03": {
+"n": "Cubo interno do compressor axial",
+"c": "p",
+"f": "Parede interna do canal de ar, em volta do eixo.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Line04": {
+"n": "Anel interno do difusor axial",
+"c": "p",
+"f": "Base das palhetas fixas do difusor axial.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Line06": {
+"n": "Paredes internas da câmara e do canal das turbinas",
+"c": "p",
+"f": "Uma só malha no arquivo 3D: guia os gases da câmara até as turbinas.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"Line08": {
+"n": "Eixo do gerador de gás",
+"c": "a",
+"f": "Une os compressores à turbina do gerador de gás: giram juntos.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"Line09": {
+"n": "Distribuidor da turbina livre e suporte de mancal",
+"c": "p",
+"f": "Parte fixa entre as duas turbinas: direciona os gases para a turbina livre.",
+"m": "Módulo 04 – Turbina livre"
+},
+"Line10": {
+"n": "Alojamento do mancal dianteiro",
+"c": "p",
+"f": "Fica em volta do eixo, logo atrás do rotor axial.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Line11": {
+"n": "Contorno das juntas da caixa de acessórios",
+"c": "p",
+"m": "Módulo 01 – Eixo de transmissão e caixa de acessórios"
+},
+"Line13": {
+"n": "Cabo dos termopares – esquerdo",
+"c": "p"
+},
+"Line14": {
+"n": "Chicote elétrico do sensor lateral 1",
+"c": "p"
+},
+"Line15": {
+"n": "Cabo dos termopares – direito",
+"c": "p"
+},
+"Line16": {
+"n": "Cabo da eletroválvula – esquerdo",
+"c": "p"
+},
+"Line17": {
+"n": "Tubo de pressão de ar – esquerdo",
+"c": "p",
+"f": "Sai da região do compressor centrífugo."
+},
+"Line19": {
+"n": "Tubos da unidade de combustível",
+"c": "p"
+},
+"Line21": {
+"n": "Tubo do filtro de óleo ao mancal traseiro",
+"c": "p"
+},
+"Line29": {
+"n": "Chicote dos termopares – lado esquerdo 1",
+"c": "p"
+},
+"Line37": {
+"n": "Chicote dos termopares – lado direito 2",
+"c": "p"
+},
+"Line38": {
+"n": "Chicote dos termopares – lado esquerdo 2",
+"c": "p"
+},
+"Line39": {
+"n": "Chicote dos termopares – lado direito 1",
+"c": "p"
+},
+"Line43": {
+"n": "Chicote elétrico da unidade de combustível",
+"c": "p"
+},
+"Line44": {
+"n": "Chicote elétrico da caixa de acessórios",
+"c": "p"
+},
+"Line46": {
+"n": "Chicote elétrico principal",
+"c": "p"
+},
+"Line47": {
+"n": "Chicote elétrico do sensor lateral 2",
+"c": "p"
+},
+"Line48": {
+"n": "Cabo da eletroválvula – direito",
+"c": "p"
+},
+"Line49": {
+"n": "Tubo de pressão de ar da válvula de sangria",
+"c": "p",
+"f": "Sai da região do compressor centrífugo e chega à válvula de sangria."
+},
+"Line50": {
+"n": "Tubo de combustível dos injetores de partida",
+"c": "p",
+"f": "Vai do bloco de válvulas aos dois lados da câmara de combustão."
+},
+"Object01": {
+"n": "Câmara de combustão anular (parede externa)",
+"c": "a",
+"f": "Anel em volta do eixo onde o combustível queima. Os furos deixam entrar ar.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"Object02": {
+"n": "Pinhão de entrada da caixa de redução",
+"c": "a",
+"f": "Engrenagem pequena na ponta do eixo da turbina livre. Inicia a redução de rotação.",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Object03": {
+"n": "Borda de saída do escapamento",
+"c": "a"
+},
+"Object04": {
+"n": "Suporte dos mancais da turbina livre",
+"c": "p",
+"f": "Tubo fixo em volta do eixo da turbina livre.",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object05": {
+"n": "Faixa de cor do conector 6",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object07": {
+"n": "Conduíte do chicote elétrico 1",
+"c": "p",
+"f": "Protege os cabos que seguem para a traseira do motor."
+},
+"Object08": {
+"n": "Fragmento do arquivo 3D (não é uma peça) 3",
+"c": "p"
+},
+"Object09": {
+"n": "Rotor da turbina livre com eixo",
+"c": "a",
+"f": "Turbina de potência, com um estágio. Não tem ligação mecânica com o eixo do gerador de gás.",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object10": {
+"n": "Rolamento da turbina livre",
+"c": "p",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object11": {
+"n": "Saídas de alta tensão da caixa de ignição",
+"c": "p"
+},
+"Object12": {
+"n": "Rotor da turbina do gerador de gás",
+"c": "a",
+"f": "Um estágio no Arriel 2. Retira energia dos gases para girar os compressores e os acessórios.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"Object17": {
+"n": "Eixo do compressor axial com rolamento",
+"c": "a",
+"f": "Liga o rotor axial ao compressor centrífugo.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Object18": {
+"n": "Caixa de acessórios – carcaça traseira",
+"c": "a",
+"f": "Fecha a caixa de acessórios por trás.",
+"m": "Módulo 01 – Eixo de transmissão e caixa de acessórios"
+},
+"Object21": {
+"n": "Injetor de partida – esquerdo",
+"c": "p",
+"f": "Pulveriza combustível só durante a partida."
+},
+"Object22": {
+"n": "Carcaça da turbina – anel dianteiro",
+"c": "p",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object23": {
+"n": "Carcaça da turbina livre – anel central",
+"c": "p",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object24": {
+"n": "Carcaça da turbina livre – anel traseiro",
+"c": "p",
+"m": "Módulo 04 – Turbina livre"
+},
+"Object25": {
+"n": "Tubo entre o filtro e a unidade de combustível",
+"c": "p"
+},
+"Object35": {
+"n": "Suporte do bloco de válvulas",
+"c": "p"
+},
+"Object37": {
+"n": "Placa de identificação da caixa de ignição",
+"c": "p"
+},
+"Object39": {
+"n": "Parafusos da tampa cega",
+"c": "p"
+},
+"Object40": {
+"n": "Filtro de combustível – corpo",
+"c": "p"
+},
+"Object418": {
+"n": "Carcaça do compressor axial",
+"c": "a",
+"f": "Forma o canal de ar entre a entrada e o compressor centrífugo.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Object421": {
+"n": "Engrenagem intermediária (pinhão)",
+"c": "p",
+"f": "No mesmo eixo da roda grande; aciona a engrenagem de saída.",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Object423": {
+"n": "Parafusos da tomada frontal direita",
+"c": "p",
+"f": "A tomada pode ser a do arranque-gerador, que não aparece neste modelo. Confira no manual."
+},
+"Object426": {
+"n": "Parafusos do suporte tubular",
+"c": "p"
+},
+"Object436": {
+"n": "Unidade de combustível – corpo principal",
+"c": "p",
+"f": "Conjunto de bomba e dosagem de combustível (HMU). Fornece ao motor a quantidade de combustível comandada."
+},
+"Object438": {
+"n": "Unidade de combustível – bloco superior",
+"c": "p",
+"f": "Conjunto de bomba e dosagem de combustível (HMU). Fornece ao motor a quantidade de combustível comandada."
+},
+"Object48": {
+"n": "Tampa com cordão do bocal do filtro de óleo",
+"c": "p"
+},
+"Object49": {
+"n": "Tampa com cordão do bocal dianteiro",
+"c": "p"
+},
+"Object511": {
+"n": "Parafusos da junção da caixa de redução",
+"c": "a"
+},
+"Object535": {
+"n": "Parafusos do flange do tubo",
+"c": "a"
+},
+"Object546": {
+"n": "Parafusos laterais do redutor – esquerda",
+"c": "p"
+},
+"Object548": {
+"n": "Parafuso da caixa de conexão elétrica 2",
+"c": "p"
+},
+"Object549": {
+"n": "Parafuso da caixa de conexão elétrica 1",
+"c": "p"
+},
+"Object550": {
+"n": "Parafuso da caixa de conexão elétrica 11",
+"c": "p"
+},
+"Object551": {
+"n": "Parafuso da caixa de conexão elétrica 13",
+"c": "p"
+},
+"Object552": {
+"n": "Parafuso da caixa de conexão elétrica 14",
+"c": "p"
+},
+"Object553": {
+"n": "Parafuso da caixa de conexão elétrica 6",
+"c": "p"
+},
+"Object554": {
+"n": "Parafuso da caixa de conexão elétrica 5",
+"c": "p"
+},
+"Object555": {
+"n": "Parafuso da caixa de conexão elétrica 12",
+"c": "p"
+},
+"Object556": {
+"n": "Parafuso da caixa de conexão elétrica 16",
+"c": "p"
+},
+"Object557": {
+"n": "Parafuso da caixa de conexão elétrica 15",
+"c": "p"
+},
+"Object558": {
+"n": "Parafuso da caixa de conexão elétrica 17",
+"c": "p"
+},
+"Object559": {
+"n": "Parafuso da caixa de conexão elétrica 10",
+"c": "p"
+},
+"Object560": {
+"n": "Parafuso da caixa de conexão elétrica 18",
+"c": "p"
+},
+"Object561": {
+"n": "Parafuso da caixa de conexão elétrica 9",
+"c": "p"
+},
+"Object562": {
+"n": "Parafuso da caixa de conexão elétrica 8",
+"c": "p"
+},
+"Object563": {
+"n": "Parafuso da caixa de conexão elétrica 4",
+"c": "p"
+},
+"Object564": {
+"n": "Parafuso da caixa de conexão elétrica 7",
+"c": "p"
+},
+"Object565": {
+"n": "Parafuso da caixa de conexão elétrica 3",
+"c": "p"
+},
+"Object58": {
+"n": "Vela de ignição – direita",
+"c": "p",
+"f": "Produz a faísca que inicia a queima na partida."
+},
+"Object59": {
+"n": "Injetor de partida – direito",
+"c": "p",
+"f": "Pulveriza combustível só durante a partida."
+},
+"Object599": {
+"n": "Flange dianteiro do escapamento",
+"c": "a"
+},
+"Object62": {
+"n": "Eletroválvula de combustível – direita",
+"c": "p",
+"f": "Uma eletroválvula é de partida e a outra de parada: confira no manual qual é qual."
+},
+"Object63": {
+"n": "Eletroválvula de combustível – esquerda",
+"c": "p",
+"f": "Uma eletroválvula é de partida e a outra de parada: confira no manual qual é qual."
+},
+"Object630": {
+"n": "Parafusos do flange do escapamento",
+"c": "a"
+},
+"Object632": {
+"n": "Parafuso do flange da carcaça da turbina 30",
+"c": "a"
+},
+"Object633": {
+"n": "Parafuso do flange da carcaça da turbina 1",
+"c": "a"
+},
+"Object634": {
+"n": "Parafuso do flange da carcaça da turbina 2",
+"c": "a"
+},
+"Object635": {
+"n": "Parafuso do flange da carcaça da turbina 3",
+"c": "a"
+},
+"Object636": {
+"n": "Parafuso do flange da carcaça da turbina 4",
+"c": "a"
+},
+"Object637": {
+"n": "Parafuso do flange da carcaça da turbina 5",
+"c": "a"
+},
+"Object638": {
+"n": "Parafuso do flange da carcaça da turbina 6",
+"c": "a"
+},
+"Object639": {
+"n": "Parafuso do flange da carcaça da turbina 7",
+"c": "a"
+},
+"Object64": {
+"n": "Faixa de cor do conector 2",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object640": {
+"n": "Parafuso do flange da carcaça da turbina 8",
+"c": "a"
+},
+"Object641": {
+"n": "Parafuso do flange da carcaça da turbina 9",
+"c": "a"
+},
+"Object642": {
+"n": "Parafuso do flange da carcaça da turbina 10",
+"c": "a"
+},
+"Object643": {
+"n": "Parafuso do flange da carcaça da turbina 11",
+"c": "a"
+},
+"Object644": {
+"n": "Parafuso do flange da carcaça da turbina 12",
+"c": "a"
+},
+"Object645": {
+"n": "Parafuso do flange da carcaça da turbina 13",
+"c": "a"
+},
+"Object646": {
+"n": "Parafuso do flange da carcaça da turbina 14",
+"c": "a"
+},
+"Object647": {
+"n": "Parafuso do flange da carcaça da turbina 15",
+"c": "a"
+},
+"Object648": {
+"n": "Parafuso do flange da carcaça da turbina 16",
+"c": "a"
+},
+"Object649": {
+"n": "Parafuso do flange da carcaça da turbina 17",
+"c": "a"
+},
+"Object65": {
+"n": "Faixa de cor do conector 21",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object650": {
+"n": "Parafuso do flange da carcaça da turbina 18",
+"c": "a"
+},
+"Object651": {
+"n": "Parafuso do flange da carcaça da turbina 19",
+"c": "a"
+},
+"Object652": {
+"n": "Parafuso do flange da carcaça da turbina 20",
+"c": "a"
+},
+"Object653": {
+"n": "Parafuso do flange da carcaça da turbina 21",
+"c": "a"
+},
+"Object654": {
+"n": "Parafuso do flange da carcaça da turbina 22",
+"c": "a"
+},
+"Object655": {
+"n": "Parafuso do flange da carcaça da turbina 23",
+"c": "a"
+},
+"Object656": {
+"n": "Parafuso do flange da carcaça da turbina 24",
+"c": "a"
+},
+"Object657": {
+"n": "Parafuso do flange da carcaça da turbina 25",
+"c": "a"
+},
+"Object658": {
+"n": "Parafuso do flange da carcaça da turbina 26",
+"c": "a"
+},
+"Object66": {
+"n": "Placa de identificação da válvula de sangria",
+"c": "p"
+},
+"Object660": {
+"n": "Parafuso do flange da carcaça da turbina 27",
+"c": "a"
+},
+"Object661": {
+"n": "Parafuso do flange da carcaça da turbina 28",
+"c": "a"
+},
+"Object662": {
+"n": "Parafuso do flange da carcaça da turbina 29",
+"c": "a"
+},
+"Object67": {
+"n": "Faixa de cor do conector 1",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object68": {
+"n": "Faixa de cor do conector 5",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object691": {
+"n": "Parafuso do flange da carcaça do gerador de gás 1",
+"c": "a"
+},
+"Object692": {
+"n": "Parafuso do flange da carcaça do gerador de gás 2",
+"c": "a"
+},
+"Object693": {
+"n": "Parafuso do flange da carcaça do gerador de gás 3",
+"c": "a"
+},
+"Object694": {
+"n": "Parafuso do flange da carcaça do gerador de gás 4",
+"c": "a"
+},
+"Object695": {
+"n": "Parafuso do flange da carcaça do gerador de gás 5",
+"c": "a"
+},
+"Object696": {
+"n": "Parafuso do flange da carcaça do gerador de gás 6",
+"c": "a"
+},
+"Object697": {
+"n": "Parafuso do flange da carcaça do gerador de gás 7",
+"c": "a"
+},
+"Object698": {
+"n": "Parafuso do flange da carcaça do gerador de gás 8",
+"c": "a"
+},
+"Object699": {
+"n": "Parafuso do flange da carcaça do gerador de gás 9",
+"c": "a"
+},
+"Object700": {
+"n": "Parafuso do flange da carcaça do gerador de gás 10",
+"c": "a"
+},
+"Object701": {
+"n": "Parafuso do flange da carcaça do gerador de gás 11",
+"c": "a"
+},
+"Object702": {
+"n": "Parafuso do flange da carcaça do gerador de gás 12",
+"c": "a"
+},
+"Object703": {
+"n": "Parafuso do flange da carcaça do gerador de gás 13",
+"c": "a"
+},
+"Object704": {
+"n": "Parafuso do flange da carcaça do gerador de gás 14",
+"c": "a"
+},
+"Object705": {
+"n": "Parafuso do flange da carcaça do gerador de gás 15",
+"c": "a"
+},
+"Object706": {
+"n": "Parafuso do flange da carcaça do gerador de gás 16",
+"c": "a"
+},
+"Object707": {
+"n": "Parafuso do flange da carcaça do gerador de gás 17",
+"c": "a"
+},
+"Object708": {
+"n": "Parafuso do flange da carcaça do gerador de gás 18",
+"c": "a"
+},
+"Object709": {
+"n": "Parafuso do flange da carcaça do gerador de gás 19",
+"c": "a"
+},
+"Object710": {
+"n": "Parafuso do flange da carcaça do gerador de gás 20",
+"c": "a"
+},
+"Object711": {
+"n": "Parafuso do flange da carcaça do gerador de gás 21",
+"c": "a"
+},
+"Object712": {
+"n": "Parafuso do flange da carcaça do gerador de gás 22",
+"c": "a"
+},
+"Object713": {
+"n": "Parafuso do flange da carcaça do gerador de gás 23",
+"c": "a"
+},
+"Object714": {
+"n": "Parafuso do flange da carcaça do gerador de gás 24",
+"c": "a"
+},
+"Object715": {
+"n": "Parafuso do flange da carcaça do gerador de gás 25",
+"c": "a"
+},
+"Object716": {
+"n": "Parafuso do flange da carcaça do gerador de gás 26",
+"c": "a"
+},
+"Object717": {
+"n": "Parafuso do flange da carcaça do gerador de gás 27",
+"c": "a"
+},
+"Object718": {
+"n": "Parafuso do flange da carcaça do gerador de gás 28",
+"c": "a"
+},
+"Object719": {
+"n": "Parafuso do flange da carcaça do gerador de gás 29",
+"c": "a"
+},
+"Object72": {
+"n": "Filtro de óleo – tampa",
+"c": "p",
+"f": "Um tubo sai daqui para a região do mancal traseiro. Confira a função no manual."
+},
+"Object720": {
+"n": "Parafuso do flange da carcaça do gerador de gás 30",
+"c": "a"
+},
+"Object721": {
+"n": "Parafuso do flange da carcaça do gerador de gás 31",
+"c": "a"
+},
+"Object722": {
+"n": "Parafuso do flange da carcaça do gerador de gás 32",
+"c": "a"
+},
+"Object723": {
+"n": "Parafuso do flange da carcaça do gerador de gás 33",
+"c": "a"
+},
+"Object724": {
+"n": "Parafuso do flange da carcaça do gerador de gás 34",
+"c": "a"
+},
+"Object725": {
+"n": "Parafuso do flange da carcaça do gerador de gás 35",
+"c": "a"
+},
+"Object726": {
+"n": "Parafuso do flange da carcaça do gerador de gás 36",
+"c": "a"
+},
+"Object73": {
+"n": "Filtro de óleo – nervuras da tampa",
+"c": "p"
+},
+"Object731": {
+"n": "Parafusos da conexão triangular da turbina – esquerda",
+"c": "p"
+},
+"Object732": {
+"n": "Terminal do chicote dos termopares – esquerdo",
+"c": "p"
+},
+"Object734": {
+"n": "Terminal do chicote dos termopares – direito",
+"c": "p"
+},
+"Object735": {
+"n": "Parafuso do conjunto da válvula de sangria 1",
+"c": "p"
+},
+"Object738": {
+"n": "Parafuso do conjunto da válvula de sangria 4",
+"c": "p"
+},
+"Object74": {
+"n": "Filtro de óleo – base",
+"c": "p"
+},
+"Object740": {
+"n": "Parafusos da saída lateral 2",
+"c": "p"
+},
+"Object743": {
+"n": "Parafuso do conjunto da válvula de sangria 3",
+"c": "p"
+},
+"Object744": {
+"n": "Parafusos da saída lateral 1",
+"c": "p"
+},
+"Object746": {
+"n": "Parafuso entre compressor axial e gerador de gás 21",
+"c": "a"
+},
+"Object747": {
+"n": "Parafuso entre compressor axial e gerador de gás 22",
+"c": "a"
+},
+"Object748": {
+"n": "Parafuso entre compressor axial e gerador de gás 1",
+"c": "a"
+},
+"Object749": {
+"n": "Parafuso entre compressor axial e gerador de gás 2",
+"c": "a"
+},
+"Object75": {
+"n": "Filtro de combustível – tampa",
+"c": "p",
+"f": "Um tubo liga este filtro à unidade de combustível. Confira a função no manual."
+},
+"Object750": {
+"n": "Parafuso entre compressor axial e gerador de gás 3",
+"c": "a"
+},
+"Object751": {
+"n": "Parafuso entre compressor axial e gerador de gás 4",
+"c": "a"
+},
+"Object752": {
+"n": "Parafuso entre compressor axial e gerador de gás 5",
+"c": "a"
+},
+"Object753": {
+"n": "Parafuso entre compressor axial e gerador de gás 6",
+"c": "a"
+},
+"Object754": {
+"n": "Parafuso entre compressor axial e gerador de gás 7",
+"c": "a"
+},
+"Object755": {
+"n": "Parafuso entre compressor axial e gerador de gás 8",
+"c": "a"
+},
+"Object756": {
+"n": "Parafuso entre compressor axial e gerador de gás 9",
+"c": "a"
+},
+"Object757": {
+"n": "Parafuso entre compressor axial e gerador de gás 10",
+"c": "a"
+},
+"Object758": {
+"n": "Parafuso entre compressor axial e gerador de gás 11",
+"c": "a"
+},
+"Object759": {
+"n": "Parafuso entre compressor axial e gerador de gás 12",
+"c": "a"
+},
+"Object76": {
+"n": "Faixa de cor do conector 17",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object760": {
+"n": "Parafuso entre compressor axial e gerador de gás 13",
+"c": "a"
+},
+"Object761": {
+"n": "Parafuso entre compressor axial e gerador de gás 14",
+"c": "a"
+},
+"Object762": {
+"n": "Parafuso entre compressor axial e gerador de gás 15",
+"c": "a"
+},
+"Object763": {
+"n": "Parafuso entre compressor axial e gerador de gás 16",
+"c": "a"
+},
+"Object764": {
+"n": "Parafuso entre compressor axial e gerador de gás 17",
+"c": "a"
+},
+"Object765": {
+"n": "Parafuso entre compressor axial e gerador de gás 18",
+"c": "a"
+},
+"Object766": {
+"n": "Parafuso entre compressor axial e gerador de gás 19",
+"c": "a"
+},
+"Object767": {
+"n": "Parafuso entre compressor axial e gerador de gás 20",
+"c": "a"
+},
+"Object768": {
+"n": "Parafuso do conjunto da válvula de sangria 2",
+"c": "p"
+},
+"Object769": {
+"n": "Bloco de válvulas de combustível",
+"c": "p",
+"f": "Distribui o combustível na partida e no funcionamento. Tem uma eletroválvula de cada lado."
+},
+"Object772": {
+"n": "Parafuso da caixa de ignição 7",
+"c": "p"
+},
+"Object773": {
+"n": "Parafuso do suporte da caixa de ignição 2",
+"c": "p"
+},
+"Object774": {
+"n": "Parafuso do suporte da caixa de ignição 1",
+"c": "p"
+},
+"Object775": {
+"n": "Parafuso do suporte da caixa de ignição 3",
+"c": "p"
+},
+"Object776": {
+"n": "Parafuso da caixa de ignição 3",
+"c": "p"
+},
+"Object777": {
+"n": "Parafuso da caixa de ignição 1",
+"c": "p"
+},
+"Object778": {
+"n": "Parafuso da caixa de ignição 4",
+"c": "p"
+},
+"Object779": {
+"n": "Parafuso da caixa de ignição 2",
+"c": "p"
+},
+"Object78": {
+"n": "Fragmento do arquivo 3D (não é uma peça) 2",
+"c": "p"
+},
+"Object780": {
+"n": "Parafuso da caixa de ignição 8",
+"c": "p"
+},
+"Object781": {
+"n": "Parafuso da caixa de ignição 5",
+"c": "p"
+},
+"Object782": {
+"n": "Parafuso da caixa de ignição 9",
+"c": "p"
+},
+"Object783": {
+"n": "Parafuso da caixa de ignição 10",
+"c": "p"
+},
+"Object784": {
+"n": "Parafuso da caixa de ignição 6",
+"c": "p"
+},
+"Object786": {
+"n": "Parafuso da caixa de ignição 12",
+"c": "p"
+},
+"Object788": {
+"n": "Parafuso da caixa de ignição 11",
+"c": "p"
+},
+"Object79": {
+"n": "Faixa de cor do conector 19",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object790": {
+"n": "Parafuso da junção da caixa de acessórios 7",
+"c": "a"
+},
+"Object791": {
+"n": "Parafuso da junção da caixa de acessórios 6",
+"c": "a"
+},
+"Object792": {
+"n": "Parafuso da junção da caixa de acessórios 5",
+"c": "a"
+},
+"Object793": {
+"n": "Parafuso da junção da caixa de acessórios 4",
+"c": "a"
+},
+"Object794": {
+"n": "Parafuso da junção da caixa de acessórios 3",
+"c": "a"
+},
+"Object795": {
+"n": "Parafuso da junção da caixa de acessórios 2",
+"c": "a"
+},
+"Object796": {
+"n": "Parafuso da junção da caixa de acessórios 1",
+"c": "a"
+},
+"Object797": {
+"n": "Parafuso da junção da caixa de acessórios 26",
+"c": "a"
+},
+"Object798": {
+"n": "Parafuso da junção da caixa de acessórios 25",
+"c": "a"
+},
+"Object799": {
+"n": "Parafuso da junção da caixa de acessórios 24",
+"c": "a"
+},
+"Object80": {
+"n": "Faixa de cor do conector 23",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object800": {
+"n": "Parafuso da junção da caixa de acessórios 23",
+"c": "a"
+},
+"Object801": {
+"n": "Parafuso da junção da caixa de acessórios 22",
+"c": "a"
+},
+"Object802": {
+"n": "Parafuso da junção da caixa de acessórios 21",
+"c": "a"
+},
+"Object803": {
+"n": "Parafuso da junção da caixa de acessórios 20",
+"c": "a"
+},
+"Object804": {
+"n": "Parafuso da junção da caixa de acessórios 19",
+"c": "a"
+},
+"Object805": {
+"n": "Parafuso da junção da caixa de acessórios 18",
+"c": "a"
+},
+"Object806": {
+"n": "Parafuso da junção da caixa de acessórios 17",
+"c": "a"
+},
+"Object807": {
+"n": "Parafuso da junção da caixa de acessórios 16",
+"c": "a"
+},
+"Object808": {
+"n": "Parafuso da junção da caixa de acessórios 15",
+"c": "a"
+},
+"Object809": {
+"n": "Parafuso da junção da caixa de acessórios 14",
+"c": "a"
+},
+"Object81": {
+"n": "Faixa de cor do conector 4",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object810": {
+"n": "Parafuso da junção da caixa de acessórios 13",
+"c": "a"
+},
+"Object811": {
+"n": "Parafuso da junção da caixa de acessórios 12",
+"c": "a"
+},
+"Object812": {
+"n": "Parafuso da junção da caixa de acessórios 11",
+"c": "a"
+},
+"Object813": {
+"n": "Parafuso da junção da caixa de acessórios 10",
+"c": "a"
+},
+"Object814": {
+"n": "Parafuso da junção da caixa de acessórios 9",
+"c": "a"
+},
+"Object815": {
+"n": "Parafuso da junção da caixa de acessórios 8",
+"c": "a"
+},
+"Object819": {
+"n": "Parafusos da conexão triangular",
+"c": "p"
+},
+"Object82": {
+"n": "Faixa de cor do conector 9",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object821": {
+"n": "Parafuso do flange frontal da caixa de acessórios 11",
+"c": "a"
+},
+"Object822": {
+"n": "Parafuso do flange frontal da caixa de acessórios 10",
+"c": "a"
+},
+"Object823": {
+"n": "Parafuso do flange frontal da caixa de acessórios 9",
+"c": "a"
+},
+"Object824": {
+"n": "Parafuso do flange frontal da caixa de acessórios 8",
+"c": "a"
+},
+"Object825": {
+"n": "Parafuso do flange frontal da caixa de acessórios 7",
+"c": "a"
+},
+"Object826": {
+"n": "Parafuso do flange frontal da caixa de acessórios 6",
+"c": "a"
+},
+"Object827": {
+"n": "Parafuso do flange frontal da caixa de acessórios 5",
+"c": "a"
+},
+"Object828": {
+"n": "Parafuso do flange frontal da caixa de acessórios 4",
+"c": "a"
+},
+"Object829": {
+"n": "Parafuso do flange frontal da caixa de acessórios 3",
+"c": "a"
+},
+"Object83": {
+"n": "Faixa de cor do conector 7",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object830": {
+"n": "Parafuso do flange frontal da caixa de acessórios 2",
+"c": "a"
+},
+"Object831": {
+"n": "Parafuso do flange frontal da caixa de acessórios 1",
+"c": "a"
+},
+"Object832": {
+"n": "Parafuso do flange frontal da caixa de acessórios 12",
+"c": "a"
+},
+"Object833": {
+"n": "Parafuso da unidade de combustível 10",
+"c": "p"
+},
+"Object834": {
+"n": "Parafuso da unidade de combustível 4",
+"c": "p"
+},
+"Object835": {
+"n": "Parafuso da unidade de combustível 3",
+"c": "p"
+},
+"Object836": {
+"n": "Parafuso da unidade de combustível 9",
+"c": "p"
+},
+"Object838": {
+"n": "Parafuso da unidade de combustível 12",
+"c": "p"
+},
+"Object839": {
+"n": "Parafuso da unidade de combustível 2",
+"c": "p"
+},
+"Object84": {
+"n": "Faixa de cor do conector 10",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object840": {
+"n": "Parafuso da unidade de combustível 1",
+"c": "p"
+},
+"Object841": {
+"n": "Parafuso da unidade de combustível 11",
+"c": "p"
+},
+"Object842": {
+"n": "Parafuso da unidade de combustível 7",
+"c": "p"
+},
+"Object843": {
+"n": "Parafuso da unidade de combustível 6",
+"c": "p"
+},
+"Object844": {
+"n": "Parafuso da unidade de combustível 5",
+"c": "p"
+},
+"Object845": {
+"n": "Parafuso da unidade de combustível 8",
+"c": "p"
+},
+"Object849": {
+"n": "Parafusos laterais do redutor – direita",
+"c": "p"
+},
+"Object85": {
+"n": "Faixa de cor do conector 8",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object851": {
+"n": "Parafuso longo da unidade de combustível 2",
+"c": "p"
+},
+"Object852": {
+"n": "Parafuso longo da unidade de combustível 3",
+"c": "p"
+},
+"Object853": {
+"n": "Parafuso longo da unidade de combustível 1",
+"c": "p"
+},
+"Object854": {
+"n": "Parafuso longo da unidade de combustível 4",
+"c": "p"
+},
+"Object859": {
+"n": "Parafuso do acessório lateral esquerdo 2",
+"c": "p"
+},
+"Object86": {
+"n": "Faixa de cor do conector 12",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object860": {
+"n": "Parafuso do acessório lateral esquerdo 4",
+"c": "p"
+},
+"Object861": {
+"n": "Parafuso do acessório lateral esquerdo 3",
+"c": "p"
+},
+"Object862": {
+"n": "Parafuso do acessório lateral esquerdo 1",
+"c": "p"
+},
+"Object863": {
+"n": "Parafuso do acessório lateral esquerdo 6",
+"c": "p"
+},
+"Object864": {
+"n": "Parafuso do acessório lateral esquerdo 5",
+"c": "p"
+},
+"Object87": {
+"n": "Faixa de cor do conector 11",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object871": {
+"n": "Parafusos das saídas de alta tensão",
+"c": "p"
+},
+"Object874": {
+"n": "Parafusos da conexão superior",
+"c": "p"
+},
+"Object879": {
+"n": "Parafuso pequeno da lateral esquerda 4",
+"c": "p"
+},
+"Object88": {
+"n": "Faixa de cor do conector 13",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object880": {
+"n": "Parafuso pequeno da lateral esquerda 1",
+"c": "p"
+},
+"Object881": {
+"n": "Parafuso pequeno da lateral esquerda 2",
+"c": "p"
+},
+"Object886": {
+"n": "Parafuso pequeno da lateral esquerda 3",
+"c": "p"
+},
+"Object89": {
+"n": "Faixa de cor do conector 16",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object90": {
+"n": "Faixa de cor do conector 15",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object91": {
+"n": "Faixa de cor do conector 14",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object92": {
+"n": "Faixa de cor do conector 3",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object93": {
+"n": "Faixa de cor do conector 20",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object94": {
+"n": "Faixa de cor do conector 22",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object95": {
+"n": "Faixa de cor do conector 18",
+"c": "p",
+"f": "Ajuda a identificar o conector na montagem."
+},
+"Object98": {
+"n": "Parafusos do bloco superior de combustível",
+"c": "p"
+},
+"Plane01": {
+"n": "Travessa do suporte dianteiro do motor",
+"c": "p",
+"f": "Apoio do motor na estrutura do helicóptero."
+},
+"Rectangle01": {
+"n": "Fragmento do arquivo 3D (não é uma peça) 1",
+"c": "p"
+},
+"Shape01": {
+"n": "Flange de união entre tubo e caixa de redução",
+"c": "p",
+"m": "Módulo 05 – Caixa de redução"
+},
+"Shape04": {
+"n": "Terminais dos cabos de ignição",
+"c": "p"
+},
+"Shape05": {
+"n": "Cabo de ignição – direito",
+"c": "p",
+"f": "Leva alta tensão da caixa de ignição até a vela."
+},
+"Shape06": {
+"n": "Cabo de ignição – esquerdo",
+"c": "p",
+"f": "Leva alta tensão da caixa de ignição até a vela."
+},
+"Shape20": {
+"n": "Abraçadeira traseira da caixa de conexão",
+"c": "p"
+},
+"Shape22": {
+"n": "Abraçadeira dianteira da caixa de conexão",
+"c": "p"
+},
+"Shape26": {
+"n": "Válvula de sangria – duto",
+"c": "p",
+"f": "Alivia ar do compressor em baixa rotação para evitar o estol do compressor (surge)."
+},
+"Sphere01": {
+"n": "Rotor do compressor axial",
+"c": "a",
+"f": "Primeiro estágio de compressão. Puxa o ar da entrada e o empurra para o compressor centrífugo.",
+"m": "Módulo 02 – Compressor axial"
+},
+"Sphere02": {
+"n": "Elementos rolantes dos mancais da turbina livre",
+"c": "p",
+"m": "Módulo 04 – Turbina livre"
+},
+"objCircle02": {
+"n": "Cabo do sensor do redutor",
+"c": "p"
+},
+"objGroup3494": {
+"n": "Chicote elétrico da válvula de sangria",
+"c": "p"
+},
+"objGroup3752": {
+"n": "Terminal duplo do cabo dos termopares",
+"c": "p"
+},
+"objLine13": {
+"n": "Conduíte do chicote elétrico 2",
+"c": "p",
+"f": "Protege os cabos que seguem para a traseira do motor."
+},
+"objObject47": {
+"n": "Mangueira trançada do redutor – esquerda",
+"c": "p"
+},
+"objObject48": {
+"n": "Mangueira trançada do redutor – direita",
+"c": "p"
+},
+"ww": {
+"n": "Carcaça externa do gerador de gás",
+"c": "a",
+"f": "Envolve o compressor centrífugo, a câmara de combustão e a turbina do gerador de gás.",
+"m": "Módulo 03 – Gerador de gás"
+},
+"xxx": {
+"n": "Parafusos da conexão triangular da turbina – direita",
+"c": "p"
+}
+}
+}
